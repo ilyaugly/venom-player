@@ -1,0 +1,4 @@
+{
+  "compilerOptions": {"target":"ES5","module":"CommonJS","lib":["ES2017","DOM"],"rootDir":"src/typed","outDir":".typed-build","strict":true,"noEmitOnError":true,"declaration":true,"types":[],"skipLibCheck":true},
+  "include":["src/typed/**/*.ts"]
+}

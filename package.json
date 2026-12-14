@@ -1,0 +1,52 @@
+{
+  "name": "venom-player",
+  "version": "1.0.0-beta",
+  "private": true,
+  "description": "Модульный веб-видеоплеер на TypeScript с Shaka Player",
+  "scripts": {
+    "build": "npm run build:vite:shaka",
+    "start": "node serve.cjs",
+    "test": "npm run test:fast",
+    "prepare:vite": "node tools/build-current.cjs --vite",
+    "build:vite": "npm run build:vite:shaka",
+    "preview:vite": "vite preview --config vite.config.mjs --configLoader native",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck:api": "tsc --strict --noEmit --target ES2017 --module commonjs tests/types.ts",
+    "clean": "node tools/clean.cjs",
+    "typecheck:entry": "tsc --strict --noEmit --target ES2017 --module nodenext --allowImportingTsExtensions src/standalone/entry-modules/getAdPlayer.mts",
+    "audit:runtime": "node tools/audit-runtime.cjs",
+    "typecheck:standalone": "tsc -p tsconfig.standalone.json",
+    "typecheck:all": "npm run typecheck && npm run typecheck:standalone && npm run typecheck:api && npm run typecheck:entry && npm run typecheck:sdk",
+    "prepare:tests": "npm run prepare:core && npm run prepare:vite",
+    "test:fast": "npm run prepare:tests && npm run typecheck:all && npm run check:sdk && node tools/test-fast.cjs",
+    "launcher": "node tools/launcher.cjs",
+    "demo": "node tools/launcher.cjs build-demo --yes",
+    "build:vite:prepared": "vite build --config vite.config.mjs --configLoader native --mode shaka && node tools/verify-standalone-vite.cjs --shaka",
+    "release:check": "npm run test:fast && npm run release:shaka",
+    "typecheck:providers": "npm run typecheck:shaka",
+    "typecheck:shaka": "tsc --strict --noEmit --target ES2022 --module ESNext --moduleResolution bundler --allowSyntheticDefaultImports integrations/shaka-provider.mts",
+    "build:vite:shaka": "npm run prepare:vite && npm run build:vite:prepared",
+    "audit:media": "node tools/audit-media.cjs",
+    "release:shaka": "npm run typecheck:providers && npm run build:vite:shaka && npm run audit:media -- --bundle --require-clean",
+    "prepare:core": "node tools/build-current.cjs",
+    "build:profile": "node tools/build-profile.cjs",
+    "build:sdk": "node tools/build-plugin-sdk.cjs",
+    "check:sdk": "node tools/build-plugin-sdk.cjs --check",
+    "typecheck:sdk": "tsc --strict --noEmit --target ES2022 --module NodeNext tests/sdk-types.mts",
+    "pack:sdk": "npm run check:sdk && npm pack ./sdk",
+    "check": "npm run test:fast"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "typescript": "5.8.3",
+    "vite": "7.3.8"
+  },
+  "types": "types/venom-player.d.ts",
+  "dependencies": {
+    "shaka-player": "5.3.6",
+    "p2p-media-loader-shaka": "4.0.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

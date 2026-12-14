@@ -1,0 +1,1 @@
+export const sharedIcon4357 = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" fill=\"none\" viewBox=\"0 0 14 14\"><path fill=\"#fff\" d=\"m0 14 9.917-7L0 0zM11.667 0v14H14V0z\"/></svg>";

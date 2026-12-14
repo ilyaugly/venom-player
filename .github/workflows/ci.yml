@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: TypeScript, SDK and regression tests
+        run: npm test
+      - name: Build production bundle
+        run: npm run build
+      - name: Validate media provider and bundle inventory
+        run: |
+          npm run typecheck:providers
+          npm run audit:media -- --bundle --require-clean

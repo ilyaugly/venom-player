@@ -1,0 +1,23 @@
+name: Ошибка / Bug report
+description: Report a reproducible problem
+title: ""
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как воспроизвести / Steps to reproduce
+      description: Include the source type, skin, player options and steps. Remove private URLs or tokens.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Ожидаемое и фактическое поведение / Expected and actual behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Версия плеера, браузер, ОС / Player version, browser, OS
+    validations:
+      required: true

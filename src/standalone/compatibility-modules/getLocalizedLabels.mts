@@ -1,0 +1,23 @@
+import { definePropertyHelper as __venomDirect0 } from "../helper-modules/definePropertyHelper.mjs";
+import { getBrowserDetection as __venomDirect1 } from "../browser-modules/getBrowserDetection.mjs";
+function __venomExport_defineExports(this: any, exports?: any, getters?: any): any { for (const key in getters) if (Object.prototype.hasOwnProperty.call(getters,key) && !Object.prototype.hasOwnProperty.call(exports,key)) Object.defineProperty(exports,key,{enumerable:true,get:getters[key]}); }
+const contexts: any = new WeakMap();
+export function getLocalizedLabels(this: any, context?: any): any {
+    if (contexts.has(context)) return contexts.get(context).value;
+    const state: any = { value: {} };
+    contexts.set(context, state);
+    const initialExports: any = state.value;
+    
+    __venomExport_defineExports(initialExports, { Q: function (this: any): any { return s; }, h: function (this: any): any { return a; } });
+    var r: any = __venomDirect0, i: any = __venomDirect1(context);
+    function o(this: any, e?: any, t?: any): any { var n: any = Object.keys(e); if (Object.getOwnPropertySymbols) {
+        var r: any = Object.getOwnPropertySymbols(e);
+        t && (r = r.filter(function (this: any, t?: any): any { return Object.getOwnPropertyDescriptor(e, t)!.enumerable; })), n.push.apply(n, r);
+    } return n; }
+    function a(this: any, e?: any, t?: any): any { void 0 === t && (t = {}), Object.assign(c.ru, e); Object.assign(s, e, c.ru, t.ru); }
+    var s: any = { themeWrongVersion: "версия темы не совпадает с версией плеера", themeLoadFailed: "не удалось загрузить тему", error: "Ошибка", tryToResolve: i.lB ? "Попробуйте обновить страницу.\nЕсли не поможет - сообщите нам о проблеме." : "Попробуйте обновить страницу, отключить " + (i.Fr ? "" : "AdBlock или ") + "режим экономии трафика" + (i.ua.toLowerCase().includes("ya") ? " (турбо в браузере яндекс, например)" : "") + "\nЕсли не поможет - сообщите нам о проблеме.", blocked: "Видео заблокировано", disableAdBlock: "Отключите AdBlock и попробуйте снова", mute: "Отключить звук (m)", unMute: "Включить звук (m)", pause: "Пауза (пробел)", play: "Смотреть (пробел)\nили клик в любом месте", fullscreenEnter: "Полноэкранный режим (f)", fullscreenExit: "Выход из полноэкранного режима (f)", fullscreenVsAd: "Полноэкранный режим отключен во время рекламы", fullscreenTg: "Приложение не поддерживает полноэкранный режим. Откройте сайт в браузере", pipIn: 'Режим "картинка в картинке"', pipOut: 'Выйти из режима "картинка в картинке"', skip: "Пропустить", settings: "Настройки", quality: "Качество", sound: "Озвучка", about: "О плеере", speed: "Скорость", fit: "Масштаб", contain: "Вписать", cover: "Заполнить", cc: "Субтитры", off: "Выкл.", on: "Вкл.", skipDescription: "Автоматический пропуск выбранных фрагментов видео.", playlist: "Список воспроизведения", emptyList: "Список пуст.", Season: "Сезон", season: "сезон", episode: "серия", episodes: "Серии", next: "Следующая", prev: "Предыдущая", select: "Выбрать", seconds: "секунд", back: "назад", nextIn: "Следующая серия запустится через", report: "Сообщить о проблеме", describeProblem: "Опишите проблему", email: "Электронная почта", cancel: "Отмена", submit: "Отправить", sent: "Сообщение отправлено", forDevelopers: "Для разработчиков", webPlayer: "Веб-плеер", advertisingPlugin: "Рекламный плагин", channelEconomy: "Экономия канала", copy: "Копировать", share: "Поделиться ссылкой", shareWith: "Поделиться с помощью", copyUrl: "Копировать URL видео", copyWithTime: "Копировать URL видео с привязкой ко времени", download: "Скачать видео", downloadConfirm: "Скачивание будет доступно после просмотра рекламы", copied: "Ссылка скопирована в буфер обмена", ad: "Реклама", skipAd: "Пропустить рекламу", after: "\nможно через", sec: "сек", decline: "Отказаться", proceed: "Продолжить", online: "LIVE", goLive: "LIVE", auto: "Авто", intro: "Заставка", opening: "Заставка", outro: "Титры", ending: "Титры", credits: "Титры", recap: "Краткое содержание", ambientLight: "Фоновая подсветка", ambientUnavailable: "Недоступно", unknownError: "Неизвестная ошибка", invalidEmail: "Введите корректный адрес электронной почты." }, c: any = { ru: (function (this: any, e?: any): any { for (var t = 1; t < arguments.length; t++) {
+            var n: any = null != arguments[t] ? arguments[t] : {};
+            t % 2 ? o(Object(n), !0).forEach(function (this: any, t?: any): any { (0, r.A)(e, t, n[t]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n)) : o(Object(n)).forEach(function (this: any, t?: any): any { Object.defineProperty(e, t, Object.getOwnPropertyDescriptor(n, t)!); });
+        } return e; } as any)({}, s) };
+    return state.value;
+}

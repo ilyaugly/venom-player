@@ -1,0 +1,5 @@
+import { createCssList } from "../unwrapped/createCssList.mjs";
+
+const t = createCssList(false);
+t.push([8507, ".main_3ku{display:inline-flex;align-items:center;margin-left:.5rem;flex-shrink:0}.button_3yB{position:relative;pointer-events:all;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:auto;min-width:4.25em;height:var(--vp-button-icon-size);white-space:nowrap;border:1px solid currentColor;border-radius:.375rem;padding:0 .5em;margin-top:0}.inner_1_G{position:static;display:inline-flex;align-items:center;gap:.4em;font-size:.875em;font-weight:600;line-height:1;white-space:nowrap}.inner_1_G::before{content:\"\";display:block;flex:none;width:.42em;height:.42em;border-radius:50%;background-color:var(--vp-color-text)}.live_2D0{cursor:default;border-color:transparent}.live_2D0 .inner_1_G::before{background-color:var(--vp-color-danger)}", ""]), t.locals = { main: "main_3ku", button: "button_3yB", inner: "inner_1_G", live: "live_2D0" };
+export { t as stylesMainButtonCss };

@@ -1,0 +1,10 @@
+'use strict';
+const {spawnSync}=require('node:child_process');
+const [name='full',excluded='',cssMode=process.env.VENOM_CSS_MODE||'inline']=process.argv.slice(2);
+if(!['inline','external'].includes(cssMode))throw Error('Unknown CSS mode: '+cssMode);
+process.env.VENOM_CSS_MODE=cssMode;
+process.env.VENOM_PROFILE=name;process.env.VENOM_EXCLUDE=excluded;
+require('./feature-profile.cjs').profile();
+if(!process.env.npm_execpath)throw Error('Run using npm run build:profile -- '+name);
+const result=spawnSync(process.execPath,[process.env.npm_execpath,'run','build:vite:shaka'],{stdio:'inherit',env:process.env,cwd:require('node:path').resolve(__dirname,'..')});
+if(result.error)throw result.error;process.exitCode=result.status??1;

@@ -1,0 +1,2 @@
+    let r = function (e: unknown): string { return r = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (e: unknown) { return typeof e; } : function (e: unknown) { return e && "function" == typeof Symbol && (e as {constructor: unknown}).constructor === Symbol && e !== Symbol.prototype ? "symbol" : typeof e; }, r(e); };
+export const typeOfHelper = Object.defineProperties({} as {readonly A: typeof r}, { A: { enumerable: true, get: function () { return r; } } });

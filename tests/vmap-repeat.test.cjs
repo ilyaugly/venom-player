@@ -1,0 +1,28 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),path=require('node:path'),{pathToFileURL}=require('node:url'),{EventEmitter}=require('node:events');
+const NS='http://www.iab.net/videosuite/vmap';
+const el=(localName,attrs={},children=[],textContent='',namespaceURI=NS)=>({localName,namespaceURI,children,textContent,getAttribute:k=>attrs[k]??null,hasAttribute:k=>k in attrs});
+const tag=el('AdTagURI',{templateType:'vast3'},[],'ad.xml');
+const tracking=el('TrackingEvents',{},[el('Tracking',{event:'breakStart'},[],'start.gif?cb=[CACHEBUSTING]'),el('Tracking',{event:'breakEnd'},[],'end.gif'),el('Tracking',{event:'error'},[],'error.gif?code=[ERROR_CODE]'),el('Tracking',{event:'bad'},[],'bad.gif'),el('Tracking',{event:'breakEnd'},[],'javascript:alert(1)')]);
+const ad=(id,offset,source,extra={})=>el('AdBreak',{breakId:id,timeOffset:offset,breakType:'linear',...extra},[source,tracking]);
+const cfg={xml:'<xml/>',baseUrl:'https://example.test/ads/vmap.xml'};
+const doc=nodes=>({parseFromString:()=>({documentElement:el('VMAP',{version:'1.0'},nodes),getElementsByTagName:()=>[]})});
+for(const root of ['dist','.build/vite-input']){
+ const imp=f=>import(pathToFileURL(path.resolve(root,'typed/vendor',f+'.mjs')).href);
+ test(`VMAP repeat, tracking and embedded XML parsing (${root})`,async()=>{
+  const {parseVmap}=await imp('ad-vmap');const embedded=el('VAST',{version:'3.0'},[],'',null);const rows=parseVmap(cfg,doc([ad('r','00:00:02',el('AdSource',{allowMultipleAds:'true'},[tag]),{repeatAfter:'00:00:03'}),ad('in','start',el('AdSource',{},[el('VASTAdData',{},[embedded])])),ad('zero','00:00:02',el('AdSource',{},[tag]),{repeatAfter:'00:00:00'}),ad('ambiguous','start',el('AdSource',{},[tag,el('VASTAdData',{},[embedded])]))]),(node,base)=>{assert.equal(node,embedded);assert.equal(base,cfg.baseUrl);return '<VAST version="3.0"/>';});
+  assert.deepEqual(rows.map(x=>x.id),['r','in']);assert.equal(rows[0].repeatAfter,3);assert.equal(rows[0].allowMultipleAds,true);assert.equal(rows[0].tracking.length,3);assert.equal(rows[0].tracking[2].url,'https://example.test/ads/error.gif?code=[ERROR_CODE]');assert.equal(rows[1].inlineXml,'<VAST version="3.0"/>');assert.equal(rows[1].url,cfg.baseUrl);
+ });
+ test(`repeat occurrences ordered and never duplicated (${root})`,async()=>{
+  const {VmapSchedule}=await imp('ad-vmap');const s=new VmapSchedule([{id:'repeat',url:'r',offset:{kind:'seconds',value:2},repeatAfter:3},{id:'other',url:'o',offset:{kind:'seconds',value:4}}]);
+  assert.equal(s.take('middle',1,10),undefined);assert.deepEqual(Array.from({length:4},()=>s.take('middle',9,10)?.id),['repeat','other','repeat','repeat']);assert.equal(s.take('middle',2,10),undefined);assert.equal(s.take('middle',12,10),undefined);
+  const capped=new VmapSchedule([{id:'cap',url:'x',offset:{kind:'seconds',value:1},repeatAfter:.001}]);let count=0;while(capped.take('middle',500,600)){if(++count>101)throw Error('Unbounded repeat');}assert.equal(count,100);
+ });
+ test(`break tracking, error deduplication and ad limits (${root})`,async()=>{
+  const {bindVmap}=await imp('ad-vmap');const host=new EventEmitter(),sent=[],trace=[];const v={duration:8,currentTime:0,paused:true,ended:false,seeking:false};Object.assign(host,{videoElement:v,source:{live:false},ads:{vast:{timeouts:{loading:123},vast:{maxRedirects:2}}},isAds:false,suppressAd:()=>false,adMode(){v.paused=true;},playAd(){this.isAds=true;trace.push(this.ads.rolls);},play(){v.paused=false;}});
+  const list=[{id:'p',offset:{kind:'start'},url:cfg.baseUrl,inlineXml:'<VAST/>',allowMultipleAds:true,tracking:[{event:'breakStart',url:'https://example.test/start?cb=[CACHEBUSTING]'},{event:'error',url:'https://example.test/error?code=[ERROR_CODE]'},{event:'breakEnd',url:'https://example.test/end'}]},{id:'m',offset:{kind:'seconds',value:2},url:'https://example.test/ad'}];const b=bindVmap(host,list,url=>sent.push(url));host.adOnPlay();assert.equal(trace[0].maxImpressions,10);assert.equal(trace[0].vast.vast.inlineXml,'<VAST/>');assert.equal(trace[0].vast.vast.maxRedirects,2);assert.equal(trace[0].vast.timeouts.loading,123);b.fail(403);b.fail(900);host.isAds=false;b.finish('pre');assert.match(sent[0],/cb=\d{8}$/);assert.equal(sent[1],'https://example.test/error?code=403');assert.equal(sent[2],'https://example.test/end');v.currentTime=2;host.emit('timeupdate');assert.equal(trace[1].maxImpressions,1);assert.equal(trace[1].vast.vast.inlineXml,undefined);assert.equal(trace[1].vast.vast.maxAds,1);b.destroy();b.fail();assert.equal(b.finish('middle'),false);assert.equal(sent.length,3);
+ });
+ test(`embedded VAST resolves without root HTTP request and limits pod (${root})`,async()=>{
+  const {createVastResolver}=await imp('ad-vast-resolver');const requests=[];const ads=[{id:'1',type:'inline',sequence:1},{id:'2',type:'inline',sequence:2}];const r=createVastResolver({request:async url=>{requests.push(url);return {data:'external',status:200}},normalizeUrl:x=>x,parse:xml=>{assert.ok(['<VAST/>','external'].includes(xml));return {ads:[...ads],version:'3.0'};},adsFromResponse:()=>[],mergeWrapper(){},isInline:x=>x.type==='inline',sequenced:x=>x.filter(a=>a.sequence),standalone:x=>x.filter(a=>!a.sequence),spread:x=>x,iterate:x=>{const it=x[Symbol.iterator]();return {s(){},n:()=>it.next(),e:e=>{throw e},f(){}}},createModel:(ads,version)=>({ads,version})});
+  assert.equal((await r.fetch(cfg.baseUrl,{inlineXml:'<VAST/>',maxAds:1})).ads.length,1);assert.equal((await r.fetch(cfg.baseUrl,{inlineXml:'<VAST/>',maxAds:10})).ads.length,2);assert.equal(requests.length,0);await assert.rejects(r.fetch(cfg.baseUrl,{inlineXml:'<!DOCTYPE a>'}),/Invalid embedded/);assert.equal((await r.fetch(cfg.baseUrl)).ads.length,2);assert.deepEqual(requests,[cfg.baseUrl]);
+ });
+}

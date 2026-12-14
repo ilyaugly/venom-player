@@ -1,0 +1,23 @@
+[
+  "polyfills/class-list",
+  "polyfills/set-prototype-of",
+  "utils/high-resolution-timing",
+  "polyfills/url",
+  "player/factory-7480",
+  "player/factory-8624",
+  "player/factory-2721",
+  "player/factory-771",
+  "player/factory-413",
+  "polyfills/string-includes",
+  "polyfills/string-starts-with",
+  "polyfills/string-repeat",
+  "polyfills/string-pad-start",
+  "polyfills/array-includes",
+  "polyfills/array-find-index",
+  "polyfills/array-find",
+  "polyfills/array-from",
+  "player/factory-4826",
+  "player/factory-2318",
+  "polyfills/object-assign",
+  "player/public-api"
+]

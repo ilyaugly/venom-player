@@ -1,0 +1,5 @@
+import { createPropertyDescriptorAlternate as __venomDirect0 } from "../data-modules/createPropertyDescriptorAlternate.mjs";
+import { resolveGlobalObject as __venomDirect1 } from "../core-utility-modules/resolveGlobalObject.mjs";
+var r: any = __venomDirect0, i: any = __venomDirect1.Symbol;
+    const exported: any = (0 as any, function (this: any, e?: any): any { return Object.defineProperties(e, { hasInstance: r("", i && i.hasInstance || e("hasInstance")), isConcatSpreadable: r("", i && i.isConcatSpreadable || e("isConcatSpreadable")), iterator: r("", i && i.iterator || e("iterator")), match: r("", i && i.match || e("match")), replace: r("", i && i.replace || e("replace")), search: r("", i && i.search || e("search")), species: r("", i && i.species || e("species")), split: r("", i && i.split || e("split")), toPrimitive: r("", i && i.toPrimitive || e("toPrimitive")), toStringTag: r("", i && i.toStringTag || e("toStringTag")), unscopables: r("", i && i.unscopables || e("unscopables")) }); });
+export { exported as defineWellKnownSymbols };

@@ -1,0 +1,7 @@
+import { objectAssignAlternate as __venomDirect0 } from "../css-modules/../dependency-modules/objectAssignAlternate.mjs";
+import { mergeEnumerableKeys as __venomDirect1 } from "../css-modules/../dependency-modules/mergeEnumerableKeys.mjs";
+import { isFunction as __venomDirect2 } from "../css-modules/../dependency-modules/../modules/../unwrapped/isFunction.mjs";
+import { containsString as __venomDirect3 } from "../css-modules/../dependency-modules/containsString.mjs";
+var r: any, i: any = __venomDirect0, o: any = __venomDirect1, a: any = __venomDirect2, s: any = __venomDirect3;
+    r = function (this: any, e: any, t: any) { var n: any, r: any, a: any, c: any, u: any; return arguments.length < 2 || "string" != typeof e ? (c = t, t = e, e = null) : c = arguments[2], null == e ? (n = a = !0, r = !1) : (n = s.call(e, "c"), r = s.call(e, "e"), a = s.call(e, "w")), u = { value: t, configurable: n, enumerable: r, writable: a }, c ? i(o(c), u) : u; }, r.gs = function (this: any, e: any, t: any, n: any) { var r: any, c: any, u: any, l: any; return "string" != typeof e ? (u = n, n = t, t = e, e = null) : u = arguments[3], null == t ? t = void 0 : a(t) ? null == n ? n = void 0 : a(n) || (u = n, n = void 0) : (u = t, t = n = void 0), null == e ? (r = !0, c = !1) : (r = s.call(e, "c"), c = s.call(e, "e")), l = { get: t, set: n, configurable: r, enumerable: c }, u ? i(o(u), l) : l; };
+export { r as createPropertyDescriptor };

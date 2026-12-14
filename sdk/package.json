@@ -1,0 +1,20 @@
+{
+  "name": "@venom-player/plugin-sdk",
+  "version": "1.0.0",
+  "description": "Public TypeScript contracts and helpers for Venom Player plugins",
+  "license": "ISC",
+  "type": "module",
+  "types": "./index.d.ts",
+  "module": "./index.js",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    }
+  },
+  "files": [
+    "index.d.ts",
+    "index.js",
+    "README.md"
+  ]
+}
